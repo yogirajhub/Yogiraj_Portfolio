@@ -1,0 +1,136 @@
+/* ─────────────────────────────────────
+   RESPONSIVE OVERRIDES — mobile-first
+───────────────────────────────────── */
+
+/* ── Tablet & below (≤1024px) ── */
+@media (max-width: 1024px) {
+  /* Hero: stack vertically */
+  #hero > div[style] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── Mobile (≤768px) ── */
+@media (max-width: 768px) {
+
+  /* Hero */
+  #hero > div {
+    grid-template-columns: 1fr !important;
+    padding: 0 20px !important;
+  }
+  #hero h1 {
+    font-size: 2.4rem !important;
+  }
+  #hero div[style*="visual"] {
+    display: none !important;
+  }
+
+  /* About */
+  #about > div > div {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* Projects – single column */
+  #projects div[style*="grid-template-columns: repeat(2"] {
+    grid-template-columns: 1fr !important;
+  }
+  /* Featured project inner layout */
+  #projects div[style*="flex-direction: row"] {
+    flex-direction: column !important;
+  }
+  #projects div[style*="border-left"] {
+    border-left: none !important;
+    border-top: 1px solid rgba(255,255,255,0.06) !important;
+  }
+
+  /* Experience timeline */
+  #experience div[style*="flex-direction: column; gap: 0"] {
+    padding-left: 0 !important;
+  }
+
+  /* Contact card inner grid */
+  #contact div[style*="grid-template-columns: 1fr auto 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+  #contact div[style*="width: 1px"] {
+    width: 100% !important;
+    height: 1px !important;
+  }
+
+  /* Global section padding */
+  .section {
+    padding: 64px 0 !important;
+  }
+
+  /* Reduce container padding */
+  .container, div[style*="maxWidth: 1200"] {
+    padding: 0 16px !important;
+  }
+}
+
+/* ── Small mobile (≤480px) ── */
+@media (max-width: 480px) {
+  #hero h1 {
+    font-size: 2rem !important;
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 12px 22px !important;
+    font-size: 13px !important;
+  }
+
+  /* Stats strip wraps nicely */
+  div[style*="gap: 32px"][style*="border-top"] {
+    gap: 20px !important;
+  }
+}
+
+/* ─── Hover effects (desktop only) ─── */
+@media (hover: hover) {
+  .glass-card:hover {
+    transform: translateY(-4px) !important;
+  }
+
+  nav a:hover {
+    color: var(--accent-cyan) !important;
+  }
+
+  nav a[style*="Hire Me"]:hover {
+    background: rgba(0,212,255,0.08) !important;
+    box-shadow: 0 0 20px rgba(0,212,255,0.15) !important;
+  }
+
+  a[style*="linkBtn"]:hover,
+  a[style*="social"]:hover {
+    transform: translateY(-2px) !important;
+  }
+
+  a[style*="socialCard"]:hover {
+    border-color: rgba(0,212,255,0.3) !important;
+    background: rgba(0,212,255,0.04) !important;
+    transform: translateX(4px) !important;
+  }
+
+  footer a[style*="social"]:hover {
+    border-color: var(--accent-cyan) !important;
+    color: var(--accent-cyan) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  footer a[style*="link"]:hover {
+    color: var(--accent-cyan) !important;
+  }
+
+  span[style*="badge"]:hover {
+    transform: translateY(-1px) !important;
+  }
+}
+
+/* ─── Print / reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
